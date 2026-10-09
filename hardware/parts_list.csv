@@ -1,70 +1,70 @@
-category,item,part_number,supplier,qty,unit_cost_usd_est,ext_cost_usd_est,notes
-sensor_pod,Linear Hall sensor 15 mV/mT TO-92,DRV5055A3QLPG,Digi-Key/Mouser,15,1.20,18.00,12 + 3 spares; primary sensitivity
-sensor_pod,Linear Hall sensor 30 mV/mT TO-92,DRV5055A2QLPG,Digi-Key/Mouser,3,1.20,3.60,sensitivity testing
-sensor_pod,Linear Hall sensor 60 mV/mT TO-92,DRV5055A1QLPG,Digi-Key/Mouser,3,1.20,3.60,sensitivity testing
-sensor_pod,Ceramic capacitor 0.1 uF X7R,generic 0603 or radial,Digi-Key/Mouser,25,0.10,2.50,bypass cap at sensor
-sensor_pod,4-cond 24-26 AWG shielded PUR cable,Alpha Wire 5004C or equivalent,Digi-Key/McMaster,30 m,1.50,45.00,2.1 m per sensor x 12 + spare
-sensor_pod,Potting epoxy,MG Chemicals 832C (or Loctite EA E-30CL),Digi-Key/Amazon,1,35.00,35.00,
-sensor_pod,Silicone mold rubber,Smooth-On Mold Star 15 trial kit,Smooth-On/Amazon,1,30.00,30.00,mold for pod potting
-sensor_pod,Mold release,Mann Ease Release 200,Smooth-On/Amazon,1,20.00,20.00,optional
-sensor_pod,Adhesive-lined 3:1 heat shrink 1/4in,generic dual-wall,Amazon/McMaster,1 kit,15.00,15.00,
-sensor_pod,Adhesive-lined 3:1 heat shrink 3/8in,generic dual-wall,Amazon/McMaster,1 kit,15.00,15.00,pod outer sleeve
-sensor_pod,Thin-wall heat shrink 1/16in,generic polyolefin,Amazon,1 kit,8.00,8.00,individual conductors
-magnet,N52 disc magnet 1/8 x 1/16 in,D21B-N52,K&J Magnetics,25,0.25,6.25,primary
-magnet,N52 disc magnet 3/16 x 1/16 in,D31-N52,K&J Magnetics,25,0.35,8.75,test alternative
-logger,Feather M0 Adalogger,Adafruit 2796,Adafruit/Digi-Key,1,20.00,20.00,MCU + microSD
-logger,ADS1115 16-bit 4-ch ADC breakout,Adafruit 1085,Adafruit/Digi-Key,3,15.00,45.00,addr 0x48/0x49/0x4A
-logger,DS3231 precision RTC breakout,Adafruit 3013,Adafruit/Digi-Key,1,14.00,14.00,
-logger,CR1220 coin cell,generic,Adafruit/Amazon,2,1.00,2.00,RTC backup
-logger,P-channel MOSFET SOT-23,DMG2305UX (or AO3401),Digi-Key/Mouser,5,0.40,2.00,sensor power switch
-logger,Resistor 10k,generic,Digi-Key,10,0.05,0.50,P-FET gate pull-up
-logger,Resistor 1k,generic,Digi-Key,20,0.05,1.00,RC filter (x12)
-logger,Capacitor 10 nF,generic,Digi-Key,20,0.05,1.00,RC filter (x12)
-logger,Resistor 100k,generic,Digi-Key,20,0.05,1.00,unplugged-detect pull-down (x12)
-logger,Capacitor 10 uF,generic,Digi-Key,5,0.20,1.00,3V3_SW bulk
-logger,Reed switch normally open,generic glass/overmolded,Digi-Key/Adafruit,2,2.00,4.00,EN to GND on/off
-logger,JST-XH 4-pin header + housing + crimps,JST-XH kit,Amazon,1 kit,15.00,15.00,internal pigtails (x12)
-logger,microSD high endurance 16-32 GB,SanDisk High Endurance,Amazon,2,10.00,20.00,
-logger,Perma-Proto full-size board,Adafruit 1606,Adafruit,2,8.00,16.00,phase 1 prototype
-logger,Custom carrier PCB,KiCad design (phase 2),OSH Park/JLCPCB,5,6.00,30.00,phase 2
-power,Protected 18650 Li-ion 3400-3500 mAh,NCR18650B-based protected,18650batterystore/IMR,3,10.00,30.00,matched batch; 1S3P ~10 Ah
-power,3x18650 parallel holder,generic with leads,Amazon,1,6.00,6.00,
-power,JST-PH 2-pin battery lead,Adafruit 3814 or equivalent,Adafruit,2,1.00,2.00,check Feather polarity
-power,18650 charger,XTAR VC4SL or Nitecore SC4,Amazon,1,40.00,40.00,charge cells outside housing
-enclosure,4in Sch 40 PVC pipe,~30 cm length,Hardware store,1,10.00,10.00,
-enclosure,4in PVC flat end cap,solvent-weld,Hardware store,1,8.00,8.00,connector end
-enclosure,4in PVC cleanout adapter + threaded plug,with O-ring/gasket,Hardware store,1,15.00,15.00,access end
-enclosure,PVC primer + cement,Oatey,Hardware store,1,15.00,15.00,
-enclosure,Silicone grease,Molykote 111 or equivalent,Amazon,1,12.00,12.00,O-rings
-enclosure,Indicating silica gel packs 10 g,generic,Amazon,1 pack,10.00,10.00,
-enclosure,316 stainless hose clamps,generic,Hardware store,4,2.00,8.00,mounting
-enclosure,Marine sealant,3M 4200,Hardware store,1,20.00,20.00,bulkhead bases
-passthrough,SP13 IP68 4-pin panel socket + cable plug,Weipu SP13 series,Amazon/AliExpress/Digi-Key,12,10.00,120.00,detachable sensors (bonus)
-passthrough,SP13 dust caps,Weipu SP13 cap,Amazon/AliExpress,12,2.00,24.00,unused ports
-passthrough,PG7 IP68 nylon cable glands,generic,Amazon,1 pack,8.00,8.00,alternative to SP13 (non-detachable)
-passthrough,Adhesive cable-tie mounts + zip ties,generic,Amazon,1 kit,8.00,8.00,internal strain relief
-adhesive,Cyanoacrylate gel (reef-safe),BRS Coral Frag Glue / Seachem Reef Glue,Bulk Reef Supply/Amazon,2,10.00,20.00,primary shell attachment
-adhesive,CA accelerator,Bob Smith Insta-Set or Zip Kicker,Amazon/hobby store,1,10.00,10.00,
-adhesive,Epoxy putty,Milliput Superfine or Two Little Fishies AquaStik,Amazon,1,12.00,12.00,gap fill / wet attach
-adhesive,Underwater epoxy,Z-Spar Splash Zone A-788,West Marine/Amazon,1,40.00,40.00,optional - only if oysters cannot be dried
-adhesive,5-minute epoxy,Devcon 5-Minute,Hardware store,1,8.00,8.00,magnet coating
-tools,Soldering iron temperature-controlled,Pinecil V2 (or Hakko FX-888D),Pine64/Amazon,1,30.00,30.00,+ USB-C PD power supply
-tools,Lead-free solder SAC305 0.5-0.8 mm no-clean,Kester K100LD or Chip Quik SMDSW.020,Digi-Key/Amazon,1,25.00,25.00,
-tools,No-clean flux pen,Kester 951 or MG Chemicals 8341,Digi-Key/Amazon,1,10.00,10.00,
-tools,Desoldering braid + solder sucker,generic,Amazon,1,10.00,10.00,
-tools,Brass tip cleaner + tip tinner,generic,Amazon,1,12.00,12.00,
-tools,Fume extractor,generic carbon filter,Amazon,1,40.00,40.00,
-tools,Helping hands / PCB vise,generic,Amazon,1,20.00,20.00,
-tools,Fine tweezers + flush cutters,generic,Amazon,1,15.00,15.00,
-tools,Wire strippers 22-30 AWG,Knipex 12 42 195 or Klein 11057,Amazon,1,25.00,25.00,
-tools,JST-XH crimper,Engineer PA-09 or IWISS SN-28B,Amazon,1,30.00,30.00,
-tools,Heat gun,generic,Amazon/hardware store,1,25.00,25.00,heat shrink
-tools,Multimeter,generic auto-ranging,Amazon,1,30.00,30.00,
-tools,Power profiler (optional),Nordic PPK2,Digi-Key/Mouser,1,100.00,100.00,battery-life verification
-tools,Digital calipers,generic,Amazon,1,20.00,20.00,calibration
-tools,Step drill bit to 13 mm+,generic,Hardware store,1,15.00,15.00,SP13 holes in end cap
-tools,PVC ratcheting cutter + deburring tool,generic,Hardware store,1,25.00,25.00,
-tools,Epoxy mixing cups + sticks + syringes,generic,Amazon,1 kit,12.00,12.00,
-tools,Nitrile gloves + safety glasses,generic,Amazon,1,15.00,15.00,
-tools,Isopropyl alcohol 99%,generic,Amazon/pharmacy,1,10.00,10.00,flux cleanup
-tools,Heat-shrink label cartridge for Brady M510 (printer already owned),Brady M5-375-1-342 (3/8in sleeve; fits 3.18-8.13 mm cable; 80 labels),Brady distributors,1,60.00,60.00,"M5-250-1-342 (1/4in) for thin internal wires; price est."
+category,item,function,part_number,supplier,qty,unit_cost_usd_est,ext_cost_usd_est,notes
+sensor_pod,Linear Hall sensor 15 mV/mT TO-92,Measures the magnet's field strength; output voltage tracks gape distance (main sensor),DRV5055A3QLPG,Digi-Key/Mouser,15,1.20,18.00,12 + 3 spares; primary sensitivity
+sensor_pod,Linear Hall sensor 30 mV/mT TO-92,Higher-sensitivity variant for testing whether small gapes need more resolution,DRV5055A2QLPG,Digi-Key/Mouser,3,1.20,3.60,sensitivity testing
+sensor_pod,Linear Hall sensor 60 mV/mT TO-92,Highest-sensitivity variant for testing with weak magnets or large sensor-magnet distances,DRV5055A1QLPG,Digi-Key/Mouser,3,1.20,3.60,sensitivity testing
+sensor_pod,Ceramic capacitor 0.1 uF X7R,Stabilizes the sensor's supply voltage at the pod (required by the sensor datasheet),generic 0603 or radial,Digi-Key/Mouser,25,0.10,2.50,bypass cap at sensor
+sensor_pod,4-cond 24-26 AWG shielded PUR cable,"Carries power, ground and signal 2 m from each oyster to the logger; shield reduces electrical noise",Alpha Wire 5004C or equivalent,Digi-Key/McMaster,30 m,1.50,45.00,2.1 m per sensor x 12 + spare
+sensor_pod,Potting epoxy,Encapsulates the sensor and solder joints in a solid waterproof block,MG Chemicals 832C (or Loctite EA E-30CL),Digi-Key/Amazon,1,35.00,35.00,
+sensor_pod,Silicone mold rubber,Makes the reusable mold that shapes each sensor pod during potting,Smooth-On Mold Star 15 trial kit,Smooth-On/Amazon,1,30.00,30.00,mold for pod potting
+sensor_pod,Mold release,Helps cured epoxy pods release cleanly from the mold,Mann Ease Release 200,Smooth-On/Amazon,1,20.00,20.00,optional
+sensor_pod,Adhesive-lined 3:1 heat shrink 1/4in,Seals the cable jacket where it enters the pod; adhesive lining blocks water wicking,generic dual-wall,Amazon/McMaster,1 kit,15.00,15.00,
+sensor_pod,Adhesive-lined 3:1 heat shrink 3/8in,"Outer sealed sleeve over the finished pod for a waterproof, tidy finish",generic dual-wall,Amazon/McMaster,1 kit,15.00,15.00,pod outer sleeve
+sensor_pod,Thin-wall heat shrink 1/16in,Insulates individual conductors at solder joints so they can't short,generic polyolefin,Amazon,1 kit,8.00,8.00,individual conductors
+magnet,N52 disc magnet 1/8 x 1/16 in,Creates the magnetic field on the opposite oyster valve that the sensor measures,D21B-N52,K&J Magnetics,25,0.25,6.25,primary
+magnet,N52 disc magnet 3/16 x 1/16 in,Larger/stronger magnet to test if more signal is needed at wide gapes,D31-N52,K&J Magnetics,25,0.35,8.75,test alternative
+logger,Feather M0 Adalogger,"Brain of the logger: runs firmware, sleeps between samples, writes data to microSD",Adafruit 2796,Adafruit/Digi-Key,1,20.00,20.00,MCU + microSD
+logger,ADS1115 16-bit 4-ch ADC breakout,Converts the 12 analog sensor voltages to precise digital readings (4 sensors per board),Adafruit 1085,Adafruit/Digi-Key,3,15.00,45.00,addr 0x48/0x49/0x4A
+logger,DS3231 precision RTC breakout,Keeps accurate time for timestamps and wakes the logger for each sample; also logs temperature,Adafruit 3013,Adafruit/Digi-Key,1,14.00,14.00,
+logger,CR1220 coin cell,Keeps the RTC running when main batteries are removed or flat,generic,Adafruit/Amazon,2,1.00,2.00,RTC backup
+logger,P-channel MOSFET SOT-23,Electronic switch that powers sensors only during a reading to save battery,DMG2305UX (or AO3401),Digi-Key/Mouser,5,0.40,2.00,sensor power switch
+logger,Resistor 10k,Holds the sensor power switch OFF by default (during sleep/reset),generic,Digi-Key,10,0.05,0.50,P-FET gate pull-up
+logger,Resistor 1k,Part of per-channel noise filter on each sensor signal line,generic,Digi-Key,20,0.05,1.00,RC filter (x12)
+logger,Capacitor 10 nF,Part of per-channel noise filter on each sensor signal line,generic,Digi-Key,20,0.05,1.00,RC filter (x12)
+logger,Resistor 100k,Pulls an empty port to ~0 V so firmware can mark unplugged sensors as NA,generic,Digi-Key,20,0.05,1.00,unplugged-detect pull-down (x12)
+logger,Capacitor 10 uF,Reservoir capacitor that steadies sensor supply when all 12 sensors switch on,generic,Digi-Key,5,0.20,1.00,3V3_SW bulk
+logger,Reed switch normally open,Turns the logger on/off from outside the sealed housing using a magnet,generic glass/overmolded,Digi-Key/Adafruit,2,2.00,4.00,EN to GND on/off
+logger,JST-XH 4-pin header + housing + crimps,Internal plug-in connections between bulkhead connectors and the board for easy assembly,JST-XH kit,Amazon,1 kit,15.00,15.00,internal pigtails (x12)
+logger,microSD high endurance 16-32 GB,Stores the data files and config.txt,SanDisk High Endurance,Amazon,2,10.00,20.00,
+logger,Perma-Proto full-size board,Board for hand-building and testing the first prototype circuit,Adafruit 1606,Adafruit,2,8.00,16.00,phase 1 prototype
+logger,Custom carrier PCB,"Custom board that replaces the prototype for tidier, more reliable builds",KiCad design (phase 2),OSH Park/JLCPCB,5,6.00,30.00,phase 2
+power,Protected 18650 Li-ion 3400-3500 mAh,Rechargeable power source (~10 Ah total) for months of logging,NCR18650B-based protected,18650batterystore/IMR,3,10.00,30.00,matched batch; 1S3P ~10 Ah
+power,3x18650 parallel holder,Holds the three cells and connects them in parallel,generic with leads,Amazon,1,6.00,6.00,
+power,JST-PH 2-pin battery lead,Connects the battery pack to the Feather's battery input,Adafruit 3814 or equivalent,Adafruit,2,1.00,2.00,check Feather polarity
+power,18650 charger,Recharges the cells outside the housing between deployments,XTAR VC4SL or Nitecore SC4,Amazon,1,40.00,40.00,charge cells outside housing
+enclosure,4in Sch 40 PVC pipe,Main body of the waterproof housing,~30 cm length,Hardware store,1,10.00,10.00,
+enclosure,4in PVC flat end cap,Sealed end of the housing that holds the 12 sensor connectors,solvent-weld,Hardware store,1,8.00,8.00,connector end
+enclosure,4in PVC cleanout adapter + threaded plug,"Removable, O-ring-sealed end for opening the housing to swap batteries/SD card",with O-ring/gasket,Hardware store,1,15.00,15.00,access end
+enclosure,PVC primer + cement,Permanently welds the PVC end fittings to the pipe watertight,Oatey,Hardware store,1,15.00,15.00,
+enclosure,Silicone grease,Lubricates and seals O-rings on the access plug and connectors,Molykote 111 or equivalent,Amazon,1,12.00,12.00,O-rings
+enclosure,Indicating silica gel packs 10 g,Absorbs moisture inside the housing to prevent condensation on electronics,generic,Amazon,1 pack,10.00,10.00,
+enclosure,316 stainless hose clamps,"Attaches the housing to a stake, rack or rebar in the field",generic,Hardware store,4,2.00,8.00,mounting
+enclosure,Marine sealant,Extra waterproof seal around each bulkhead connector on the end cap,3M 4200,Hardware store,1,20.00,20.00,bulkhead bases
+passthrough,SP13 IP68 4-pin panel socket + cable plug,"Waterproof, detachable connection for each sensor cable through the end cap",Weipu SP13 series,Amazon/AliExpress/Digi-Key,12,10.00,120.00,detachable sensors (bonus)
+passthrough,SP13 dust caps,Seals unused connector ports so the housing stays waterproof,Weipu SP13 cap,Amazon/AliExpress,12,2.00,24.00,unused ports
+passthrough,PG7 IP68 nylon cable glands,Cheaper fixed (non-detachable) waterproof cable pass-through alternative,generic,Amazon,1 pack,8.00,8.00,alternative to SP13 (non-detachable)
+passthrough,Adhesive cable-tie mounts + zip ties,Anchors cables inside the housing so pulls don't stress solder joints,generic,Amazon,1 kit,8.00,8.00,internal strain relief
+adhesive,Cyanoacrylate gel (reef-safe),Quick-setting glue to attach sensor pods and magnets to oyster shells,BRS Coral Frag Glue / Seachem Reef Glue,Bulk Reef Supply/Amazon,2,10.00,20.00,primary shell attachment
+adhesive,CA accelerator,Instantly cures the CA glue so oysters spend minimal time out of water,Bob Smith Insta-Set or Zip Kicker,Amazon/hobby store,1,10.00,10.00,
+adhesive,Epoxy putty,Fills gaps and reinforces pod/magnet attachment on uneven shell surfaces,Milliput Superfine or Two Little Fishies AquaStik,Amazon,1,12.00,12.00,gap fill / wet attach
+adhesive,Underwater epoxy,Attachment option that cures underwater if oysters can't be dried,Z-Spar Splash Zone A-788,West Marine/Amazon,1,40.00,40.00,optional - only if oysters cannot be dried
+adhesive,5-minute epoxy,Coats magnets to protect nickel plating from seawater corrosion,Devcon 5-Minute,Hardware store,1,8.00,8.00,magnet coating
+tools,Soldering iron temperature-controlled,"Tool: solders sensors, cables and board components",Pinecil V2 (or Hakko FX-888D),Pine64/Amazon,1,30.00,30.00,+ USB-C PD power supply
+tools,Lead-free solder SAC305 0.5-0.8 mm no-clean,Tool: lead-free solder for all electrical joints,Kester K100LD or Chip Quik SMDSW.020,Digi-Key/Amazon,1,25.00,25.00,
+tools,No-clean flux pen,"Tool: improves solder flow for clean, reliable joints",Kester 951 or MG Chemicals 8341,Digi-Key/Amazon,1,10.00,10.00,
+tools,Desoldering braid + solder sucker,Tool: removes solder to fix mistakes,generic,Amazon,1,10.00,10.00,
+tools,Brass tip cleaner + tip tinner,Tool: keeps the soldering tip clean and working well,generic,Amazon,1,12.00,12.00,
+tools,Fume extractor,Tool: removes solder fumes from the work area,generic carbon filter,Amazon,1,40.00,40.00,
+tools,Helping hands / PCB vise,Tool: holds parts and boards steady while soldering,generic,Amazon,1,20.00,20.00,
+tools,Fine tweezers + flush cutters,Tool: handles small parts and trims leads,generic,Amazon,1,15.00,15.00,
+tools,Wire strippers 22-30 AWG,Tool: strips insulation from thin wires without damage,Knipex 12 42 195 or Klein 11057,Amazon,1,25.00,25.00,
+tools,JST-XH crimper,Tool: crimps pins onto internal JST-XH connector wires,Engineer PA-09 or IWISS SN-28B,Amazon,1,30.00,30.00,
+tools,Heat gun,Tool: shrinks heat-shrink tubing and labels,generic,Amazon/hardware store,1,25.00,25.00,heat shrink
+tools,Multimeter,"Tool: checks voltages, continuity and shorts during build/testing",generic auto-ranging,Amazon,1,30.00,30.00,
+tools,Power profiler (optional),Tool: measures actual power draw to confirm battery-life estimates,Nordic PPK2,Digi-Key/Mouser,1,100.00,100.00,battery-life verification
+tools,Digital calipers,Tool: measures gape distances during sensor calibration,generic,Amazon,1,20.00,20.00,calibration
+tools,Step drill bit to 13 mm+,Tool: drills connector holes in the PVC end cap,generic,Hardware store,1,15.00,15.00,SP13 holes in end cap
+tools,PVC ratcheting cutter + deburring tool,Tool: cuts and deburrs PVC pipe,generic,Hardware store,1,25.00,25.00,
+tools,Epoxy mixing cups + sticks + syringes,Tool: measures and mixes potting epoxy,generic,Amazon,1 kit,12.00,12.00,
+tools,Nitrile gloves + safety glasses,Tool: personal protection when soldering and handling epoxy/glues,generic,Amazon,1,15.00,15.00,
+tools,Isopropyl alcohol 99%,Tool: cleans flux residue and preps surfaces for glue/labels,generic,Amazon/pharmacy,1,10.00,10.00,flux cleanup
+tools,Heat-shrink label cartridge for Brady M510 (printer already owned),Prints waterproof heat-shrink labels to identify each sensor cable and port,Brady M5-375-1-342 (3/8in sleeve; fits 3.18-8.13 mm cable; 80 labels),Brady distributors,1,60.00,60.00,M5-250-1-342 (1/4in) for thin internal wires; price est.
