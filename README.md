@@ -119,7 +119,7 @@ Shell prep: scrub the attachment spots with a stiff brush, blot dry, and lightly
 - PVC: ratcheting PVC cutter or hacksaw, deburring tool, drill + **13 mm step bit** (SP13) or 12.5 mm brad-point bit, center punch, printed hole template
 - Epoxy: graduated mixing cups, stir sticks, syringes, small vacuum chamber (optional, removes bubbles), nitrile gloves
 - Isopropyl alcohol (99%) and a brush for cleaning off flux
-- Label maker (Brady BMP21 with heat-shrink cartridges) or numbered heat-shrink markers
+- Brady M510 label maker (already owned) with **M5-375-1-342** heat-shrink sleeve cartridge (3/8", fits 3.18–8.13 mm cable); **M5-250-1-342** (1/4") for thin internal wires
 
 ---
 
