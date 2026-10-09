@@ -206,7 +206,12 @@ Shell prep: scrub the attachment spots with a stiff brush, blot dry, and lightly
 
 ---
 
-## 5. Carrier PCB (phase 2, after the perfboard prototype works)
+## 4b. Building it without a custom PCB
+**Start here.** [hardware/breadboard_build.md](hardware/breadboard_build.md) gives a hole-by-hole layout and wiring list on two Adafruit half-size boards. Test it on a solderless breadboard, then solder the same layout onto Perma-Proto half-size boards for deployment.
+
+---
+
+## 5. Carrier PCB (phase 2, optional; only if building many loggers)
 - 2-layer KiCad design, about 90 × 70 mm, sized to the 4" pipe's internal diameter (about 102 mm).
 - Footprints: Feather socket headers; 3 ADS1115 breakout headers (or bare ADS1115 IDGS chips); DS3231 breakout header (or a bare DS3231SN + CR1220 holder); P-FET; 12 × (1 kΩ, 10 nF, 100 kΩ); 12 × JST-XH 4-pin; battery JST-PH input; reed-switch header; 1-Wire pull-up; optional ESD TVS array (TI TPD4E05U06) on the port lines, since the cables are long and the board is outdoors.
 - Ground pour on both layers; route analog lines away from the SD/SPI lines.
@@ -265,6 +270,7 @@ Add a **Maxim/ADI DS2401** (TO-92 or SOT-23) silicon serial number inside each p
 | Path | Contents |
 |---|---|
 | `README.md` | This build guide |
+| `hardware/breadboard_build.md` | Hole-by-hole breadboard / Perma-Proto build guide |
 | `hardware/parts_list.csv` | Bill of materials: quantities, suppliers, part numbers, estimated costs |
 | `firmware/gape_logger/gape_logger.ino` | Logger firmware (Feather M0 Adalogger) |
 | `firmware/gape_logger/config.txt` | Example SD-card config file |

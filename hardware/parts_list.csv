@@ -19,13 +19,16 @@ logger,CR1220 coin cell,Keeps the RTC running when main batteries are removed or
 logger,P-channel MOSFET SOT-23,Electronic switch that powers sensors only during a reading to save battery,DMG2305UX (or AO3401),Digi-Key/Mouser,5,0.40,2.00,sensor power switch
 logger,Resistor 10k,Holds the sensor power switch OFF by default (during sleep/reset),generic,Digi-Key,10,0.05,0.50,P-FET gate pull-up
 logger,Resistor 1k,Part of per-channel noise filter on each sensor signal line,generic,Digi-Key,20,0.05,1.00,RC filter (x12)
-logger,Capacitor 10 nF,Part of per-channel noise filter on each sensor signal line,generic,Digi-Key,20,0.05,1.00,RC filter (x12)
+logger,Capacitor 10 nF,Part of per-channel noise filter on each sensor signal line,generic,Digi-Key,20,0.05,1.00,RC filter (x12); optional on breadboard build - add only if readings are noisy
 logger,Resistor 100k,Pulls an empty port to ~0 V so firmware can mark unplugged sensors as NA,generic,Digi-Key,20,0.05,1.00,unplugged-detect pull-down (x12)
 logger,Capacitor 10 uF,Reservoir capacitor that steadies sensor supply when all 12 sensors switch on,generic,Digi-Key,5,0.20,1.00,3V3_SW bulk
 logger,Reed switch normally open,Turns the logger on/off from outside the sealed housing using a magnet,generic glass/overmolded,Digi-Key/Adafruit,2,2.00,4.00,EN to GND on/off
-logger,JST-XH 4-pin header + housing + crimps,Internal plug-in connections between bulkhead connectors and the board for easy assembly,JST-XH kit,Amazon,1 kit,15.00,15.00,internal pigtails (x12)
+logger,JST-XH 4-pin header + housing + crimps,Internal plug-in connections between bulkhead connectors and the board for easy assembly,JST-XH kit,Amazon,1 kit,15.00,15.00,optional - SP13 bulkheads already make sensors detachable; pigtails can solder directly to Perma-Proto
 logger,microSD high endurance 16-32 GB,Stores the data files and config.txt,SanDisk High Endurance,Amazon,2,10.00,20.00,
-logger,Perma-Proto full-size board,Board for hand-building and testing the first prototype circuit,Adafruit 1606,Adafruit,2,8.00,16.00,phase 1 prototype
+logger,Perma-Proto half-size board (3-pack),Soldered Board A + Board B for deployment; same layout as the half-size breadboard (see hardware/breadboard_build.md),Adafruit 571,Adafruit/Digi-Key,1,12.50,12.50,2 boards used; 1 spare
+logger,SOT-23 to through-hole adapter,Lets the surface-mount P-FET plug into the breadboard / Perma-Proto,Adafruit 1230 (SMT adapter pack),Adafruit/Digi-Key,1,6.00,6.00,solder DMG2305UX onto a SOT-23 adapter
+logger,Half-size solderless breadboard,Board B for bench testing ports 5-12 (Board A uses the breadboard already on hand),Adafruit 64,Adafruit/Digi-Key,1,5.00,5.00,bench testing only
+logger,Breadboard jumper wire kit + 22 AWG solid hookup wire,Jumpers for breadboard testing; solid wire for soldered Perma-Proto build,generic,Amazon/Adafruit,1,12.00,12.00,
 logger,Custom carrier PCB,"Custom board that replaces the prototype for tidier, more reliable builds",KiCad design (phase 2),OSH Park/JLCPCB,5,6.00,30.00,phase 2
 power,Protected 18650 Li-ion 3400-3500 mAh,Rechargeable power source (~10 Ah total) for months of logging,NCR18650B-based protected,18650batterystore/IMR,3,10.00,30.00,matched batch; 1S3P ~10 Ah
 power,3x18650 parallel holder,Holds the three cells and connects them in parallel,generic with leads,Amazon,1,6.00,6.00,
