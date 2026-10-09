@@ -14,7 +14,7 @@ magnet,N52 disc magnet 1/8 x 1/16 in,Creates the magnetic field on the opposite 
 magnet,N52 disc magnet 3/16 x 1/16 in,Larger/stronger magnet to test if more signal is needed at wide gapes,D31-N52,K&J Magnetics,25,0.35,8.75,test alternative
 logger,Feather M0 Adalogger,"Brain of the logger: runs firmware, sleeps between samples, writes data to microSD",Adafruit 2796,Adafruit/Digi-Key,1,20.00,20.00,MCU + microSD
 logger,ADS1115 16-bit 4-ch ADC breakout,Converts the 12 analog sensor voltages to precise digital readings (4 sensors per board),Adafruit 1085,Adafruit/Digi-Key,3,15.00,45.00,addr 0x48/0x49/0x4A
-logger,DS3231 precision RTC breakout,Keeps accurate time for timestamps and wakes the logger for each sample; also logs temperature,Adafruit 3013,Adafruit/Digi-Key,1,14.00,14.00,
+logger,DS3231 precision RTC breakout,Keeps accurate time for timestamps and wakes the logger for each sample (DS3231 chip also reports a coarse internal temperature: +/-3 C; housing not water),Adafruit 3013,Adafruit/Digi-Key,1,14.00,14.00,
 logger,CR1220 coin cell,Keeps the RTC running when main batteries are removed or flat,generic,Adafruit/Amazon,2,1.00,2.00,RTC backup
 logger,P-channel MOSFET SOT-23,Electronic switch that powers sensors only during a reading to save battery,DMG2305UX (or AO3401),Digi-Key/Mouser,5,0.40,2.00,sensor power switch
 logger,Resistor 10k,Holds the sensor power switch OFF by default (during sleep/reset),generic,Digi-Key,10,0.05,0.50,P-FET gate pull-up

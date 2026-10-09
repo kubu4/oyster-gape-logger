@@ -18,7 +18,7 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
  │ ─ ─ ─ gap ─ ─│════════════════════╪═► SP13 4-pin     pigtail   │           │
  │ Hall pod ▼   │                    │  (x12, on end cap)          ├ 3×ADS1115 (12 ch, 16-bit)
  └──────────────┘                    │                             ├ Feather M0 Adalogger (MCU + microSD)
-                                     │                             ├ DS3231 RTC (+ temp)
+                                     │                             ├ DS3231 RTC
                                      │                             ├ P-FET sensor power switch
                                      │  3× 18650 (1S3P) ──────────►└ reed-switch ON/OFF
                                      └────────────────────────────────────────┘
@@ -51,7 +51,7 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
 |---|---|---|
 | Microcontroller + microSD | **Adafruit Feather M0 Adalogger** (#2796) | 1 |
 | ADC | **Adafruit ADS1115 16-bit 4-ch** (#1085), addresses 0x48 / 0x49 / 0x4A | 3 |
-| Real-time clock | **Adafruit DS3231 Precision RTC** (#3013) with CR1220 coin cell | 1 |
+| Real-time clock | **Adafruit DS3231 Precision RTC** (#3013) with CR1220 coin cell. The DS3231 chip has a built-in thermometer (used to correct its own clock) that the firmware logs as `rtc_temp_C`. It's only ±3 °C accurate, updates every 64 s, and reads the **housing's internal temperature, not the water's**. | 1 |
 | Sensor power switch | P-channel MOSFET (e.g., DMG2305UX or AO3401) + 10 kΩ gate pull-up; or TI TPS22918 load switch | 1 |
 | Input conditioning (per channel) | 1 kΩ series resistor + 10 nF to GND (RC filter), 100 kΩ pull-down (unplugged-sensor detect) | 12 each |
 | On/off | Normally-open **reed switch** between Feather EN and GND. A "parking" magnet taped to the outside of the housing holds the logger OFF; remove it to start logging. No latch needed. (Battery voltage is read through the Feather's onboard VBAT divider on A7.) | 1 |
@@ -236,7 +236,7 @@ The **SP13 bulkhead/plug pairs** (§2f) handle this. Plug in only the sensors yo
 - Make a jig: a calipers- or micrometer-driven stage (or a 3D-printed stepped block) holding the pod and magnet at known separations of 0–25 mm in 0.5–1 mm steps.
 - Record mV vs. distance for each sensor–magnet pair, in seawater at deployment temperature if possible.
 - Fit field vs. distance (approximately inverse-cube, B ∝ 1/(d+d₀)³, or a 3rd–4th order polynomial or spline) and store the coefficients per sensor ID.
-- Use the logged DS3231 temperature to check or correct temperature drift. N52 loses about 0.12% of its field per °C; DRV5055 sensitivity also drifts slightly with temperature.
+- Temperature drift: N52 loses about 0.12% of its field per °C, and DRV5055 sensitivity also drifts slightly. Correcting for this needs **water temperature** measured near the oysters (e.g., a separate temperature logger). The logged `rtc_temp_C` (DS3231 internal, ±3 °C, housing air) only shows large swings and isn't suitable for correction.
 - After attaching to an oyster, record the reading when the valves are fully closed (gently pressed) as the zero-gape reference.
 
 ---
