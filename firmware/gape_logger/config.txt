@@ -1,0 +1,23 @@
+# Oyster Gape Logger configuration -- copy to the root of the microSD card.
+# Lines starting with # are ignored. Format: key=value (no spaces around =).
+
+# Short ID used in data file names: YYYYMMDD_<deploy_id>.csv (max 16 chars, no spaces)
+deploy_id=pilot01
+
+# Seconds between samples (1 = 1 Hz). Longer intervals extend battery life.
+interval_s=1
+
+# Samples buffered in RAM before writing to SD (1-60).
+# Fewer = less data lost if power fails; more = lower power use.
+flush_every=60
+
+# Ports to read: "all" or a comma-separated list, e.g. 1,2,3,7
+# Disabled ports are written as NA.
+ports=all
+
+# Readings below this (mV) are treated as an unplugged sensor and written as NA.
+# A connected DRV5055 reads ~1650 mV at zero field.
+unplugged_mv=200
+
+# 1 = don't sleep; print every sample over USB serial (bench testing only).
+debug=0
