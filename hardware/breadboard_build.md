@@ -35,7 +35,7 @@ The firmware needs no changes. With only Board A built, ports 5–12 are logged 
 ## Before you start
 
 - Solder the supplied header pins to the Feather, ADS1115 boards and DS3231. The pins should point **down**, with the parts on top.
-- **Sensor power switch:** solder the DMG2305UX P-FET onto a SOT-23 adapter (from Adafruit #1230 SMT adapter pack) with a 3-pin header. For the DMG2305UX, pin 1 = **G**ate, 2 = **S**ource, 3 = **D**rain.
+- **Sensor power switch:** solder the DMG3415U P-FET (or AO3401A; same pinout) onto a SOT-23 adapter (from Adafruit #1230 SMT adapter pack) with a 3-pin header. For both parts, pin 1 = **G**ate, 2 = **S**ource, 3 = **D**rain.
   - *Shortcut for first tests:* skip the P-FET and jumper **L+ → R+** so the sensors are always on. Remove that jumper when you add the P-FET.
 - **Sensor leads:** stranded wire doesn't stay in breadboard holes. Tin the stripped ends with solder, or crimp on male pins. For first tests, a bare DRV5055 on three jumper wires works fine.
 

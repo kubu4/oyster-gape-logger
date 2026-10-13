@@ -52,7 +52,7 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
 | Microcontroller + microSD | **Adafruit Feather M0 Adalogger** (#2796) | 1 |
 | ADC | **Adafruit ADS1115 16-bit 4-ch** (#1085), addresses 0x48 / 0x49 / 0x4A | 3 |
 | Real-time clock | **Adafruit DS3231 Precision RTC** (#3013) with CR1220 coin cell. The DS3231 chip has a built-in thermometer (used to correct its own clock) that the firmware logs as `rtc_temp_C`. It's only ±3 °C accurate, updates every 64 s, and reads the **housing's internal temperature, not the water's**. | 1 |
-| Sensor power switch | P-channel MOSFET (e.g., DMG2305UX or AO3401) + 10 kΩ gate pull-up; or TI TPS22918 load switch | 1 |
+| Sensor power switch | P-channel MOSFET (e.g., DMG3415U or AO3401A) + 10 kΩ gate pull-up; or TI TPS22918 load switch | 1 |
 | Input conditioning (per channel) | 1 kΩ series resistor + 10 nF to GND (RC filter), 100 kΩ pull-down (unplugged-sensor detect) | 12 each |
 | On/off | Normally-open **reed switch** between Feather EN and GND. A "parking" magnet taped to the outside of the housing holds the logger OFF; remove it to start logging. No latch needed. (Battery voltage is read through the Feather's onboard VBAT divider on A7.) | 1 |
 | Status LED | Feather's onboard LED (blinks once a minute) | n/a |
