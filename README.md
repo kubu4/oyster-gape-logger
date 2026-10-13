@@ -35,10 +35,10 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
 |---|---|---|
 | Linear Hall sensor | **TI DRV5055A3QLPG** (TO-92, 3.3 V, 15 mV/mT, ±88 mT) | Analog, ratiometric output, 2.5–5.5 V supply. Also buy a few **A2** (30 mV/mT) and **A1** (60 mV/mT) to test sensitivity against your magnet and gape range. TO-92 is easier to hand-solder than SOT-23. Alternative: Allegro A1324/A1326 (5 V only, so less suitable). |
 | Bypass capacitor | 0.1 µF X7R ceramic, 0603 or through-hole | Solder right at the sensor's VCC–GND pins (the datasheet requires it). |
-| Cable | 4-conductor, 24–26 AWG, **shielded, polyurethane (PUR) jacket**, OD 4–5 mm (e.g., Alpha Wire 5004C/2404C or an equivalent PUR sensor cable) | Cut 2.1 m (about 7 ft) per sensor. Conductors: VCC, GND, OUT, spare/ID. Tie the shield to GND at the logger end only. |
+| Cable | 4-conductor, 24–26 AWG, **shielded, polyurethane (PUR) jacket**, OD 4–6.5 mm to fit the SP13 plug clamp (e.g., igus chainflex CF240.PUR.02.04 or Lutze Superflex Tronic PUR TP 117170; both sold cut-to-length) | Cut 2.1 m (about 7 ft) per sensor. Conductors: VCC, GND, OUT, spare/ID. Tie the shield to GND at the logger end only. |
 | Potting epoxy | **MG Chemicals 832C** (or Loctite EA E-30CL, clear) | Low viscosity, waterproof, electrically insulating. |
 | Mold | Silicone mold made with **Smooth-On Mold Star 15** or OOMOO 25 around a 3D-printed or machined master (about 6 × 6 × 15 mm cavity) | Use Mann Ease Release 200 if needed. |
-| Heat shrink (pod) | **Adhesive-lined (dual-wall) 3:1 polyolefin**, 6.4 mm (1/4") and 9.5 mm (3/8") | The adhesive liner seals the cable/pod junction. Use white or a color you can label. |
+| Heat shrink (pod) | **Adhesive-lined (dual-wall) 3:1 polyolefin**, 9.5 mm (3/8") for the cable entry and the pod outer sleeve | The adhesive liner seals the cable/pod junction. Use white or a color you can label. |
 | Labels | Brady/heat-shrink printable markers, or numbered heat-shrink markers | Number each pod and its plug. |
 
 ### 2b. Magnets (per oyster)
@@ -73,7 +73,9 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
 - MCU awake about 25 ms per second at about 10 mA → about 0.25 mA
 - SD card writes, buffered and flushed once a minute → about 0.3 mA average
 - Feather sleep, regulator quiescent current and RTC → about 0.3 mA
-- **Total ≈ 2.3 mA ≈ 55 mAh/day.** 10 Ah gives **about 5–6 months at 1 Hz** (with 25% derating), and more than a year at 0.2 Hz. Check this on the bench with a µCurrent or Nordic PPK2 (§10).
+- **Total ≈ 2.3 mA ≈ 55 mAh/day.** 10 Ah, derated to about 7.5 Ah usable, gives **about 4.5 months at 1 Hz** and more than a year at 0.2 Hz. Check this on the bench with a µCurrent or Nordic PPK2 (§10).
+
+*Derating* means planning on less than a battery's label capacity. Here the estimate assumes only about 75% of the rated 10 Ah is usable, because cold seawater temperatures, cell aging, protection circuits that cut off before the cell is fully empty, and normal cell-to-cell variation all reduce the charge you can actually draw.
 
 ### 2e. Waterproof enclosure
 | Item | Part | Notes |
@@ -119,7 +121,7 @@ Shell prep: scrub the attachment spots with a stiff brush, blot dry, and lightly
 - PVC: ratcheting PVC cutter or hacksaw, deburring tool, drill + **13 mm step bit** (SP13) or 12.5 mm brad-point bit, center punch, printed hole template
 - Epoxy: graduated mixing cups, stir sticks, syringes, small vacuum chamber (optional, removes bubbles), nitrile gloves
 - Isopropyl alcohol (99%) and a brush for cleaning off flux
-- Brady M510 label maker (already owned) with **M5-375-1-342** heat-shrink sleeve cartridge (3/8", fits 3.18–8.13 mm cable); **M5-250-1-342** (1/4") for thin internal wires
+- Brady M510 label maker (already owned) with **M5-375-1-342** heat-shrink sleeve cartridge (3/8", fits 3.18–8.13 mm cable); **M5-187-1-342** (3/16", fits 1.57–3.81 mm) for thin internal wires
 
 ---
 
@@ -151,7 +153,7 @@ Shell prep: scrub the attachment spots with a stiff brush, blot dry, and lightly
 
 **Pod assembly**
 1. Strip about 15 mm of jacket. Trim the shield and insulate the drain with small heat shrink.
-2. Slide on 1.6 mm heat shrink on each conductor and the 6.4 mm adhesive-lined outer heat shrink on the cable.
+2. Slide on 1.6 mm heat shrink on each conductor and the 9.5 mm (3/8") adhesive-lined heat shrink on the cable.
 3. Solder the cap across VCC–GND, then the leads; trim the sensor legs to about 3 mm. Shrink the individual sleeves.
 4. Bench-test: power at 3.3 V and check OUT ≈ 1.65 V with no magnet, and that it swings when a magnet approaches.
 5. Place in the silicone mold with the branded face flush to the mold's "top" (mark the cable so the orientation is obvious). Pour 832C epoxy (degas if possible) and cure per the datasheet (about 24 h at room temperature, or faster with heat).

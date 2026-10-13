@@ -2,3 +2,6 @@
 *-backups/
 fp-info-cache
 build/
+
+# LibreOffice lock files
+.~lock.*#
