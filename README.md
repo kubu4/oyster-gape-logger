@@ -24,7 +24,7 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
                                      └────────────────────────────────────────┘
 ```
 
-**Identifying sensors:** each bulkhead port is a fixed ADC channel (port 1 → `ch01`, and so on). The connectors, cable plugs and the pod's heat shrink all carry matching numbered labels, and each deployment's metadata sheet records port → sensor ID → oyster ID. Unplugged ports are detected automatically (see §4). Optional upgrade: a 1-Wire serial-number chip in each pod (§9).
+**Identifying sensors:** each bulkhead port is a fixed ADC channel (port 1 → `ch01`, and so on). The connectors, cable plugs and the pod's heat shrink all carry matching numbered labels, and each deployment's metadata sheet records port → sensor ID → oyster ID. Each pod also contains a **DS2401 1-Wire silicon serial number** (§3, §9), so every sensor has a permanent, factory-set 64-bit ID. That ID ties each pod to its calibration even if a label falls off or a cable goes into the wrong port. Unplugged ports are detected automatically (see §4).
 
 ---
 
@@ -35,9 +35,10 @@ Small, waterproof sensor pods; up to 12 sensors per logger; sensors can be detac
 |---|---|---|
 | Linear Hall sensor | **TI DRV5055A3QLPG** (TO-92, 3.3 V, 15 mV/mT, ±88 mT) | Analog, ratiometric output, 2.5–5.5 V supply. Also buy a few **A2** (30 mV/mT) and **A1** (60 mV/mT) to test sensitivity against your magnet and gape range. TO-92 is easier to hand-solder than SOT-23. Alternative: Allegro A1324/A1326 (5 V only, so less suitable). |
 | Bypass capacitor | 0.1 µF X7R ceramic, 0603 or through-hole | Solder right at the sensor's VCC–GND pins (the datasheet requires it). |
-| Cable | 4-conductor, 24–26 AWG, **shielded, polyurethane (PUR) jacket**, OD 4–6.5 mm to fit the SP13 plug clamp (e.g., igus chainflex CF240.PUR.02.04 or Lutze Superflex Tronic PUR TP 117170; both sold cut-to-length) | Cut 2.1 m (about 7 ft) per sensor. Conductors: VCC, GND, OUT, spare/ID. Tie the shield to GND at the logger end only. |
+| **Sensor ID chip (required)** | **Analog Devices (Maxim) DS2401+** silicon serial number, **TO-92** | Factory-programmed, unique 64-bit ROM ID. Only 2 pins are used (GND, DATA); it runs on power drawn from the data line, so no VCC connection is needed. Uses the cable's 4th conductor. Buy 20 (15 pods + spares for breadboard testing). |
+| Cable | 4-conductor, 24–26 AWG, **shielded, polyurethane (PUR) jacket**, OD 4–6.5 mm to fit the SP13 plug clamp (e.g., igus chainflex CF240.PUR.02.04 or Lutze Superflex Tronic PUR TP 117170; both sold cut-to-length) | Cut 2.1 m (about 7 ft) per sensor. Conductors: VCC, GND, OUT, ID (DS2401 data). Tie the shield to GND at the logger end only. |
 | Potting epoxy | **MG Chemicals 832C** (or Loctite EA E-30CL, clear) | Low viscosity, waterproof, electrically insulating. |
-| Mold | Silicone mold made with **Smooth-On Mold Star 15** or OOMOO 25 around a 3D-printed or machined master (about 6 × 6 × 15 mm cavity) | Use Mann Ease Release 200 if needed. |
+| Mold | Silicone mold made with **Smooth-On Mold Star 15** or OOMOO 25 around a 3D-printed or machined master (about 6 × 6 × 20 mm cavity; the extra 5 mm holds the DS2401) | Use Mann Ease Release 200 if needed. |
 | Heat shrink (pod) | **Adhesive-lined (dual-wall) 3:1 polyolefin**, 9.5 mm (3/8") for the cable entry and the pod outer sleeve | The adhesive liner seals the cable/pod junction. Use white or a color you can label. |
 | Labels | Brady/heat-shrink printable markers, or numbered heat-shrink markers | Number each pod and its plug. |
 
@@ -128,38 +129,84 @@ Shell prep: scrub the attachment spots with a stiff brush, blot dry, and lightly
 ## 3. Wiring diagram: sensor pod
 
 ```
-        DRV5055 (TO-92), branded face toward the magnet
-        Sensing axis is perpendicular to the branded face
-          ┌─────────┐
-          │ 5055A3  │
-          └─┬──┬──┬─┘
-            1  2  3
-           VCC GND OUT
-            │  │   │
-            ├┤├┤   │      C1 = 0.1 µF ceramic across pins 1–2, at the sensor body
-            │  │   │
-  ══════════╪══╪═══╪══════  4-conductor shielded PUR cable, 2.1 m  ════► to SP13 plug
-            │  │   │
+        DRV5055 (TO-92)                                DS2401 (TO-92)
+        branded face toward the magnet                 sensor ID chip, behind the DRV5055
+        Sensing axis is perpendicular                  (toward the cable)
+        to the branded face
+          ┌─────────┐                                    ┌─────────┐
+          │ 5055A3  │                                    │ DS2401  │
+          └─┬──┬──┬─┘                                    └─┬──┬──┬─┘
+            1  2  3                                        1  2  3
+           VCC GND OUT                                    GND DATA NC (cut off)
+            │  │   │                                       │  │
+            ├┤├┤   │   C1 = 0.1 µF across pins 1–2,        │  │
+            │  │   │   at the sensor body                  │  │
+            │  ●───┼───────────────────────────────────────┘  │   ● = one shared GND joint
+            │  │   │                                          │
+  ══════════╪══╪═══╪══════════════════════════════════════════╪══  4-conductor shielded PUR cable, 2.1 m  ══► SP13 plug
+            │  │   │                                          │
+            │  │   │   ┌──────────────────────────────────────┘
+            │  │   │   └─ GREEN  ─► SP13 pin 4  ID     ─► 1-Wire input on the logger (§9)
             │  │   └───── WHITE  ─► SP13 pin 3  OUT    ─► ADC channel (via RC filter)
             │  └───────── BLACK  ─► SP13 pin 2  GND
             └──────────── RED    ─► SP13 pin 1  VCC    ◄─ 3V3_SW (switched sensor power)
-            (unused) ──── GREEN  ─► SP13 pin 4  ID     ─  spare / 1-Wire ID (optional, §9)
      drain/shield ─ cut back and insulated at the pod ─► SP13 pin 2 (GND), logger end ONLY
 
   Wire colors depend on the cable you buy. Record the actual mapping and keep it consistent.
   Check the pinout against the DRV5055 datasheet (LPG/TO-92 package, viewed from the
   branded face: pin 1 = VCC, pin 2 = GND, pin 3 = OUT).
+  DS2401 TO-92 pinout: pin 1 = GND, pin 2 = DATA, pin 3 = not connected. Confirm it against
+  the DS2401 datasheet AND with the breadboard read test (assembly step 1) before soldering.
+  The DS2401 has no VCC pin: it powers itself from the pulled-up DATA line.
 ```
 
+**Pod layout (side view, before potting)**
+
+The DRV5055 sits at the tip of the pod, where it will be closest to the magnet. The DS2401 sits behind it, toward the cable, with its legs pointing forward at the DRV5055 joints. Keeping the DS2401 on the cable side keeps it out of the gap between the sensor and the magnet.
+
+```
+  magnet                                                                    cable
+  side                                                                      side
+  ┌───────────────────────── mold cavity ≈ 6 × 6 × 20 mm ─────────────────────┐
+  │  ┌──────┐                                                                 │
+  │  │      ├─1──────●═══════════════════════════════════════ RED ════════════╪═══╗
+  │  │ DRV  ├─3──────●═══════════════════════════════════════ WHITE ══════════╪═══╣
+  │  │ 5055 ├─2──────●═══════════════════════════════════════ BLACK ══════════╪═══╣
+  │  │      │        ▲                     ┌────────┐                         │   ║  cable
+  │  └──────┘        └───────1─────────────┤        │                         │   ║  jacket
+  │   ▲                   ●──2─────────────┤ DS2401 │                         │   ║
+  │   branded face        ║                │        │                         │   ║
+  │   faces magnet        ║                └────────┘                         │   ║
+  │                       ╚═══════════════════════════════════ GREEN ═════════╪═══╝
+  └───────────────────────────────────────────────────────────────────────────┘
+    ~4 mm   ~3 mm legs     ~4 mm joints + DS2401 legs   ~5 mm DS2401   ~4 mm wires
+
+  ● = solder joint, each covered by a 1.6 mm heat-shrink sleeve.
+  The three DRV5055 legs are drawn stacked; pin 2 is drawn last so the GND joint is easy to see.
+  C1 (across DRV5055 pins 1–2, at the body) is not drawn. DS2401 pin 3 is cut off.
+```
+
+- **GND joint:** DRV5055 pin 2, the black wire and DS2401 pin 1 are soldered in one joint. Bend the DS2401's GND leg forward along the black wire to reach it.
+- **DATA joint:** DS2401 pin 2 to the green wire. Place this joint a few millimeters from the GND joint (staggered), so the sleeves don't overlap.
+- Red, black and white run past the DS2401 body to the DRV5055. The cured epoxy holds everything in place, but each joint must be sleeved first so nothing can short before or during potting.
+
 **Pod assembly**
-1. Strip about 15 mm of jacket. Trim the shield and insulate the drain with small heat shrink.
-2. Slide on 1.6 mm heat shrink on each conductor and the 9.5 mm (3/8") adhesive-lined heat shrink on the cable.
-3. Solder the cap across VCC–GND, then the leads; trim the sensor legs to about 3 mm. Shrink the individual sleeves.
-4. Bench-test: power at 3.3 V and check OUT ≈ 1.65 V with no magnet, and that it swings when a magnet approaches.
-5. Place in the silicone mold with the branded face flush to the mold's "top" (mark the cable so the orientation is obvious). Pour 832C epoxy (degas if possible) and cure per the datasheet (about 24 h at room temperature, or faster with heat).
-6. Demold, then shrink the 9.5 mm adhesive-lined 3:1 tube over the pod and about 20 mm of cable for a sealed, tidy finish.
-7. Label with the sensor number at the pod and at the plug end.
-8. At the logger end, assemble the SP13 male plug: VCC → pin 1, GND → pin 2, OUT → pin 3, ID → pin 4. Shield goes to GND (pin 2) at this end only. Add a heat-shrink boot.
+1. **Read each DS2401 before soldering (breadboard).** Put the DS2401 in a breadboard. Connect pin 1 → GND, and pin 2 → an Arduino digital pin with a **4.7 kΩ pull-up to 3.3 V**. Run the `OneWire` library's search example (or any 1-Wire address scanner). It should print a 64-bit ROM code whose first byte is the family code **0x01**. This confirms the pinout and that the chip works. Write the ROM code (16 hex digits) on the pod's line in the sensor log, next to its sensor number. If nothing answers, check the wiring against the datasheet before trying again. The 4.7 kΩ pull-up limits the current, so a brief mix-up is unlikely to damage the chip.
+2. Strip about 20 mm of jacket. Trim the shield and insulate the drain with small heat shrink.
+3. Slide on 1.6 mm heat shrink on each of the 4 conductors (red, black, white, green) and the 9.5 mm (3/8") adhesive-lined heat shrink on the cable.
+4. **DRV5055:** solder the cap across VCC–GND (pins 1–2) at the sensor body. Trim the sensor legs to about 3 mm. Solder red → pin 1 and white → pin 3. Don't make the pin 2 joint yet.
+5. **DS2401:** cut off pin 3 (NC) flush. Trim pins 1 and 2 to about 3 mm, and bend pin 1 so it reaches the DRV5055 pin 2 joint (see the layout drawing).
+6. **GND joint:** hold black, DRV5055 pin 2 and DS2401 pin 1 together and solder them in one joint.
+7. **DATA joint:** solder green → DS2401 pin 2. Slide the sleeves over all joints and shrink them.
+8. **Bench-test both parts before potting.** With the cable's far end temporarily wired to a breadboard:
+   - Hall sensor: power red (VCC) at 3.3 V and black (GND). Check white (OUT) ≈ 1.65 V with no magnet, and that it swings when a magnet approaches.
+   - ID chip: connect green to the Arduino 1-Wire pin (with the 4.7 kΩ pull-up) and black to GND. Read the ROM code and check it matches the one you logged in step 1. A failed read here usually means a cold joint or a short at the GND/DATA joints.
+   - Fix anything now. Once potted, nothing can be repaired.
+9. Place in the silicone mold with the DRV5055's branded face flush to the mold's "top" and the DS2401 toward the cable (mark the cable so the orientation is obvious). Pour 832C epoxy (degas if possible) and cure per the datasheet (about 24 h at room temperature, or faster with heat).
+10. Demold, then shrink the 9.5 mm adhesive-lined 3:1 tube over the pod and about 20 mm of cable for a sealed, tidy finish.
+11. Label with the sensor number at the pod and at the plug end.
+12. At the logger end, assemble the SP13 male plug: VCC → pin 1, GND → pin 2, OUT → pin 3, ID → pin 4. Shield goes to GND (pin 2) at this end only. Add a heat-shrink boot.
+13. Re-read the ROM code through the SP13 plug (pin 4 = DATA, pin 2 = GND) to confirm the finished sensor. This checks the potting and plug wiring.
 
 ---
 
@@ -192,7 +239,7 @@ Shell prep: scrub the attachment spots with a stiff brush, blot dry, and lightly
                            10nF│  [100k]   (pull-down: unplugged port reads ≈ 0 V;
                                │  │         a plugged-in sensor at zero field reads ≈ 1.65 V)
                               GND GND
-     Port n pin4 (ID)  ──► 1-Wire bus (optional, §9), 4.7k pull-up to 3V3
+     Port n pin4 (ID)  ──► 1-Wire input for that port (DS2401 in the pod, §9), 4.7k pull-up to 3V3
 
   ADS1115 settings: PGA ±4.096 V, 860 SPS, single-shot.
   Bypass: 0.1 µF at each ADS1115 VDD and 10 µF bulk on 3V3_SW.
@@ -242,14 +289,24 @@ The **SP13 bulkhead/plug pairs** (§2f) handle this. Plug in only the sensors yo
 ## 8. Calibration (each sensor + magnet pair)
 - Make a jig: a calipers- or micrometer-driven stage (or a 3D-printed stepped block) holding the pod and magnet at known separations of 0–25 mm in 0.5–1 mm steps.
 - Record mV vs. distance for each sensor–magnet pair, in seawater at deployment temperature if possible.
-- Fit field vs. distance (approximately inverse-cube, B ∝ 1/(d+d₀)³, or a 3rd–4th order polynomial or spline) and store the coefficients per sensor ID.
+- Fit field vs. distance (approximately inverse-cube, B ∝ 1/(d+d₀)³, or a 3rd–4th order polynomial or spline) and store the coefficients per sensor, keyed by the pod's DS2401 ROM code (§9).
 - Temperature drift: N52 loses about 0.12% of its field per °C, and DRV5055 sensitivity also drifts slightly. Correcting for this needs **water temperature** measured near the oysters (e.g., a separate temperature logger). The logged `rtc_temp_C` (DS3231 internal, ±3 °C, housing air) only shows large swings and isn't suitable for correction.
 - After attaching to an oyster, record the reading when the valves are fully closed (gently pressed) as the zero-gape reference.
 
 ---
 
-## 9. Optional: hardware sensor IDs
-Add a **Maxim/ADI DS2401** (TO-92 or SOT-23) silicon serial number inside each pod, on the 4th conductor (pin 4, plus GND). At start-up the firmware polls each port's 1-Wire line (wired separately per port, or through a 1-Wire multiplexer such as the DS2482-800 with 8 channels ×2) and writes a `port → serial` header to each data file. Sensors can then be identified even if a cable is plugged into the wrong port. This adds about 4 mm to the pod, so skip it if the port labels and metadata sheet are enough.
+## 9. Hardware sensor IDs (DS2401, required)
+Every pod contains an **Analog Devices (Maxim) DS2401+** silicon serial number (TO-92). Its unique, factory-set 64-bit ROM code is the sensor's permanent ID. It is wired between the cable's 4th conductor (green → SP13 pin 4, DATA) and GND (SP13 pin 2). Wiring, layout and assembly steps are in §3.
+
+**Why it's required:** calibration curves (§8) belong to a specific pod. Labels can fall off or be misread, and a cable can be plugged into the wrong port. The ROM code is read electrically, so the data file always records which physical sensor was on which port.
+
+**Sensor log:** keep one row per pod with the sensor number (printed label), the ROM code (16 hex digits, family code `01` first), the DRV5055 variant, the build date and the calibration file. Record the ROM code at assembly step 1 and check it again at steps 8 and 13.
+
+**Logger side (not built yet):**
+- Each port's pin 4 needs its own 1-Wire input. All 12 DS2401s can't share one bus, because the logger would then see the IDs but not which port each one is on.
+- Options: two **DS2482-800** I²C-to-1-Wire bridges (8 channels each, built-in pull-ups, on the existing I²C bus); or a 16-channel analog multiplexer such as the CD74HC4067 in front of one GPIO plus a 4.7 kΩ pull-up. The Feather doesn't have 12 free GPIOs for one pin per port.
+- Firmware: at start-up (and when a port changes from `NA` to connected), read each port's ROM code and write a `port → ROM code` header to the data file and an entry to `events.txt`. This is not in `gape_logger.ino` yet.
+- Until the logger side exists, the ROM codes are still useful: read them on the bench with an Arduino (§3, step 1) and record them on the deployment metadata sheet with the port numbers.
 
 ---
 
